@@ -1,0 +1,69 @@
+name: Translate posts (ko → en)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/ko/**.md"
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "다시 번역할 한국어 파일 경로 (공백으로 구분, 예: content/ko/posts/hello-world.md)"
+        required: true
+
+permissions:
+  contents: write
+  copilot-requests: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    # 새 브랜치를 만든 푸시(before가 0), 강제 푸시, 봇 커밋에서는 돌지 않습니다.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.before != '0000000000000000000000000000000000000000' &&
+       !github.event.forced &&
+       github.actor != 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+
+      - name: Translate changed posts
+        env:
+          # COPILOT_GITHUB_TOKEN 시크릿(Copilot Requests 권한을 준 fine-grained PAT)이 있으면 그 토큰을 쓰고,
+          # 없으면 워크플로의 GITHUB_TOKEN(copilot-requests: write)을 씁니다.
+          COPILOT_TOKEN_SECRET: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_MODEL: ${{ vars.COPILOT_MODEL }}
+          FILES: ${{ inputs.files }}
+        run: |
+          if [[ -n "$COPILOT_TOKEN_SECRET" ]]; then
+            export COPILOT_GITHUB_TOKEN="$COPILOT_TOKEN_SECRET"
+          fi
+          scripts/translate.sh "${{ github.event.before }}" "${{ github.sha }}"
+
+      - name: Commit translations
+        if: always()
+        run: |
+          if git diff --cached --quiet; then
+            echo "커밋할 번역이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "i18n: translate posts to English" -m "Source: ${{ github.sha }}"
+          git stash --include-untracked --quiet || true
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,0 +1,89 @@
+baseURL = "https://vvsos1.github.io/"
+title = "vvsos1 tech blog"
+theme = "PaperMod"
+
+defaultContentLanguage = "ko"
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableGitInfo = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  env = "production"
+  author = "vvsos1"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  displayFullLangName = true
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/vvsos1"
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+
+[languages]
+  [languages.ko]
+    label = "한국어"
+    weight = 1
+    contentDir = "content/ko"
+    title = "vvsos1 기술 블로그"
+    [languages.ko.params]
+      description = "OpenTelemetry, OpAMP, Go 등 관측성과 백엔드 개발 기록"
+      [languages.ko.params.homeInfoParams]
+        Title = "vvsos1 기술 블로그"
+        Content = "OpenTelemetry · OpAMP · Go 개발 기록"
+    [[languages.ko.menus.main]]
+      name = "글"
+      url = "/posts/"
+      weight = 1
+    [[languages.ko.menus.main]]
+      name = "태그"
+      url = "/tags/"
+      weight = 2
+    [[languages.ko.menus.main]]
+      name = "아카이브"
+      url = "/archives/"
+      weight = 3
+    [[languages.ko.menus.main]]
+      name = "검색"
+      url = "/search/"
+      weight = 4
+
+  [languages.en]
+    label = "English"
+    weight = 2
+    contentDir = "content/en"
+    title = "vvsos1 tech blog"
+    [languages.en.params]
+      description = "Notes on observability and backend engineering: OpenTelemetry, OpAMP, Go"
+      [languages.en.params.homeInfoParams]
+        Title = "vvsos1 tech blog"
+        Content = "Notes on OpenTelemetry · OpAMP · Go"
+    [[languages.en.menus.main]]
+      name = "Posts"
+      url = "/en/posts/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "Tags"
+      url = "/en/tags/"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Archives"
+      url = "/en/archives/"
+      weight = 3
+    [[languages.en.menus.main]]
+      name = "Search"
+      url = "/en/search/"
+      weight = 4
