@@ -1,9 +1,10 @@
 ---
-title: "OpAMP 0편. OpenTelemetry Collector를 원격으로 관리하는 법"
+title: "OpAMP: OpenTelemetry Collector를 원격으로 관리하는 법"
 date: 2026-12-18T21:40:21+09:00
 draft: false
 description: ""
-tags: []
+categories: ["OpAMP"]
+tags: ["OpAMP", "OpenTelemetry Collector"]
 translate: true
 ---
 
@@ -79,5 +80,3 @@ flowchart TB
 [OpAMP 명세](https://github.com/open-telemetry/opamp-spec/blob/main/specification.md)는 서버와 에이전트가 언제 어떤 메시지를 주고받을지 정합니다. [`.proto` 파일](https://github.com/open-telemetry/opamp-spec/tree/main/proto)에는 `AgentToServer`, `ServerToAgent` 같은 메시지의 구조와 필드가 정의돼 있습니다.
 
 [SDK](https://github.com/open-telemetry/opamp-spec#libraries)는 명세에 따라 메시지를 주고받는 코드를 제공합니다. Go의 `opamp-go`는 클라이언트와 서버를 모두 지원하고, Java와 Python에는 클라이언트 라이브러리가 있습니다.
-
-다음 편에서는 로컬에서 OpAMP 서버에 에이전트 한 대를 연결해 첫 상태 보고에 어떤 정보가 담기는지 확인합니다.
